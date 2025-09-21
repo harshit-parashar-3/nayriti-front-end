@@ -66,13 +66,13 @@ const About = () => {
         
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-32 relative">
           <div className="text-center max-w-4xl mx-auto">
-            <h1 className="text-4xl lg:text-6xl font-bold text-foreground mb-6 ">
+            <h1 className="text-3xl sm:text-4xl lg:text-6xl font-bold text-foreground mb-6">
               About <span className="text-accent">Nayriti Technologies</span>
             </h1>
-            <p className="text-xl text-muted-foreground leading-relaxed mb-8">
+            <p className="text-lg sm:text-xl text-muted-foreground leading-relaxed mb-8">
               Your trusted partner in digital transformation and innovative business solutions
             </p>
-            <div className="flex items-center justify-center space-x-6 text-muted-foreground">
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6 text-muted-foreground">
               <div className="flex items-center space-x-2">
                 <Calendar className="h-5 w-5" />
                 <span>Established 2025</span>
@@ -122,8 +122,8 @@ const About = () => {
                   actionable, scalable, and innovative digital solutions. We partner with organizations of 
                   all sizes to streamline operations, enhance efficiency, and drive growth through technology.
                 </p>
-                <Button asChild>
-                  <Link to="/services">
+                <Button asChild className="w-full sm:w-auto">
+                  <Link to="/services" className="flex items-center justify-center">
                     Explore Our Services
                     <ArrowRight className="ml-2 h-4 w-4" />
                   </Link>
@@ -204,15 +204,19 @@ const About = () => {
               industry knowledge to deliver customized solutions that meet the unique challenges of 
               today's dynamic business landscape.
             </p>
-            <p className="text-2xl font-semibold mb-8">
+            <p className="text-xl sm:text-2xl font-semibold mb-8 text-accent">
               Let Nayriti Technologies be your trusted partner in digital transformation.
             </p>
-            <div className="space-x-4">
-              <Button variant="secondary" size="lg" asChild>
-                <Link to="/contact">Start Your Project</Link>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+              <Button variant="secondary" size="lg" asChild className="w-full sm:w-auto">
+                <Link to="/contact" className="flex items-center justify-center">
+                  Start Your Project
+                </Link>
               </Button>
-              <Button variant="outline" size="lg" asChild className="border-accent text-accent hover:bg-accent hover:text-accent-foreground">
-                <Link to="/services">View Our Services</Link>
+              <Button variant="outline" size="lg" asChild className="w-full sm:w-auto border-accent text-accent hover:bg-accent hover:text-accent-foreground">
+                <Link to="/services" className="flex items-center justify-center">
+                  View Our Services
+                </Link>
               </Button>
             </div>
           </div>

@@ -30,7 +30,7 @@ const ScrollToTop = () => {
 
 const App = () => (
   <QueryClientProvider client={queryClient}>
-    <ThemeProvider defaultTheme="light" storageKey="nayriti-theme">
+    <ThemeProvider>
       <TooltipProvider>
         <Toaster />
         <Sonner />

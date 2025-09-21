@@ -66,7 +66,6 @@ export interface ThemeColors {
 export interface ThemeConfig {
   colors: {
     light: ThemeColors;
-    dark: ThemeColors;
   };
   typography: {
     fontFamilies: {
@@ -205,64 +204,6 @@ export const professionalTheme: ThemeConfig = {
         glow: '0 0 20px hsl(203 90% 45% / 0.4)',
       },
     },
-    dark: {
-      // Core Colors - Brand-focused dark theme
-      background: '203 40% 6%',         // Dark brand background
-      foreground: '0 0% 98%',           // Pure white text for better contrast
-      primary: '203 85% 60%',           // Brighter brand for dark theme
-      primaryForeground: '203 40% 6%',
-      secondary: '203 25% 10%',         // Dark brand secondary
-      secondaryForeground: '0 0% 90%',
-      accent: '203 80% 65%',            // Bright brand accent for dark
-      accentForeground: '203 40% 6%',
-      muted: '203 20% 10%',
-      mutedForeground: '0 0% 75%',      // Better contrast for muted text
-      
-      // UI Elements
-      card: '203 30% 8%',
-      cardForeground: '0 0% 95%',
-      popover: '203 30% 8%',
-      popoverForeground: '0 0% 95%',
-      border: '203 20% 15%',            // More visible borders in dark
-      input: '203 20% 12%',
-      ring: '203 80% 65%',
-      
-      // Status Colors
-      destructive: '0 62% 45%',
-      destructiveForeground: '0 0% 98%',
-      success: '142 76% 36%',
-      successForeground: '0 0% 98%',
-      warning: '38 92% 50%',
-      warningForeground: '0 0% 98%',
-      
-      // Brand Colors - Dark theme variants
-      brand: {
-        primary: '203 85% 60%',         // Bright brand for dark theme
-        secondary: '203 80% 65%',       // Brighter brand secondary
-        accent: '203 75% 70%',          // Brightest brand accent
-        dark: '203 40% 6%',             // Very dark brand
-        light: '203 25% 12%',           // Dark brand gray
-      },
-      
-      // Gradients - Dark theme brand gradients
-      gradients: {
-        primary: 'linear-gradient(135deg, hsl(203 40% 6%) 0%, hsl(203 35% 12%) 100%)',
-        secondary: 'linear-gradient(135deg, hsl(203 85% 60%) 0%, hsl(203 80% 65%) 100%)',
-        accent: 'linear-gradient(135deg, hsl(203 80% 65%) 0%, hsl(203 75% 70%) 100%)',
-        subtle: 'linear-gradient(180deg, hsl(203 40% 6%) 0%, hsl(203 35% 8%) 100%)',
-        hero: 'linear-gradient(135deg, hsl(203 40% 6%) 0%, hsl(203 85% 60%) 50%, hsl(203 80% 65%) 100%)',
-      },
-      
-      // Shadows
-      shadows: {
-        sm: '0 1px 2px hsl(0 0% 0% / 0.3)',
-        md: '0 4px 6px hsl(0 0% 0% / 0.4)',
-        lg: '0 10px 15px hsl(0 0% 0% / 0.5)',
-        xl: '0 20px 25px hsl(0 0% 0% / 0.6)',
-        elegant: '0 10px 30px hsl(0 0% 0% / 0.7)',
-        glow: '0 0 20px hsl(217 91% 65% / 0.4)',
-      },
-    },
   },
   typography: {
     fontFamilies: {
@@ -341,9 +282,9 @@ export const professionalTheme: ThemeConfig = {
 };
 
 // Theme utility functions
-export const getThemeColor = (colorPath: string, theme: 'light' | 'dark' = 'light'): string => {
+export const getThemeColor = (colorPath: string): string => {
   const keys = colorPath.split('.');
-  let value: any = professionalTheme.colors[theme];
+  let value: any = professionalTheme.colors.light;
   
   for (const key of keys) {
     value = value?.[key];
@@ -364,8 +305,8 @@ export const getThemeValue = (path: string): any => {
 };
 
 // CSS Custom Properties Generator
-export const generateCSSVariables = (theme: 'light' | 'dark' = 'light'): Record<string, string> => {
-  const colors = professionalTheme.colors[theme];
+export const generateCSSVariables = (): Record<string, string> => {
+  const colors = professionalTheme.colors.light;
   const variables: Record<string, string> = {};
   
   // Core colors
@@ -423,20 +364,16 @@ export const generateCSSVariables = (theme: 'light' | 'dark' = 'light'): Record<
 };
 
 // Theme context helper
-export const applyTheme = (theme: 'light' | 'dark' = 'light'): void => {
-  const variables = generateCSSVariables(theme);
+export const applyTheme = (): void => {
+  const variables = generateCSSVariables();
   const root = document.documentElement;
   
   Object.entries(variables).forEach(([key, value]) => {
     root.style.setProperty(key, value);
   });
   
-  // Update class for dark mode
-  if (theme === 'dark') {
-    document.documentElement.classList.add('dark');
-  } else {
-    document.documentElement.classList.remove('dark');
-  }
+  // Ensure light mode
+  document.documentElement.classList.remove('dark');
 };
 
 export default professionalTheme;

@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { ThemeToggle } from "@/components/theme/ThemeToggle";
 import CalendlyWidget from "@/components/CalendlyWidget";
 import FloatingCalendlyButton from "@/components/FloatingCalendlyButton";
 import {
@@ -66,7 +65,6 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
 
             {/* Contact Info & CTA */}
             <div className="hidden xl:flex items-center space-x-3">
-              <ThemeToggle />
               <CalendlyWidget
                 variant="button"
                 buttonText="Book Meeting"
@@ -76,7 +74,6 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
 
             {/* Medium Screen CTA */}
             <div className="hidden lg:flex xl:hidden items-center space-x-2">
-              <ThemeToggle />
               <CalendlyWidget
                 variant="button"
                 buttonText="Book"
@@ -86,12 +83,6 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
 
             {/* Mobile and Tablet menu button */}
             <div className="lg:hidden flex items-center space-x-2">
-              <div className="hidden md:block lg:hidden">
-                <ThemeToggle />
-              </div>
-              <div className="md:hidden">
-                <ThemeToggle />
-              </div>
               <button
                 className="p-2 rounded-lg hover:bg-accent/10 transition-colors duration-300 touch-manipulation"
                 onClick={() => setIsMenuOpen(!isMenuOpen)}
