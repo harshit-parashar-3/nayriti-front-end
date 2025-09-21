@@ -192,7 +192,7 @@ const Services = () => {
                 <CardHeader>
                   <div className="flex items-center space-x-4 mb-4">
                     <div className="p-3 bg-accent/10 rounded-lg group-hover:bg-accent/20 transition-colors">
-                      <service.icon className="h-6 w-6 text-accent" />
+                      <service.icon className="h-5 w-5 text-accent" />
                     </div>
                   </div>
                   <CardTitle className="text-xl font-bold text-foreground group-hover:text-accent transition-colors">
@@ -209,7 +209,7 @@ const Services = () => {
                     <ul className="space-y-1">
                       {service.features.map((feature, idx) => (
                         <li key={idx} className="flex items-center space-x-2 text-sm text-muted-foreground">
-                          <CheckCircle className="h-3 w-3 text-accent flex-shrink-0" />
+                          <CheckCircle className="h-4 w-4 text-accent flex-shrink-0" />
                           <span>{feature}</span>
                         </li>
                       ))}

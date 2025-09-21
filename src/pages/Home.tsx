@@ -242,15 +242,15 @@ const Home = () => {
                     </div>
 
                     <div className="space-y-3 sm:space-y-4">
-                      <div className="flex items-center space-x-2 sm:space-x-3 group">
-                        <div className="p-1.5 sm:p-2 bg-accent/10 rounded-lg group-hover:bg-accent/20 transition-colors">
-                          <CheckCircle className="h-4 w-4 sm:h-5 sm:w-5 text-accent" />
+                      <div className="flex items-center space-x-3 group">
+                        <div className="p-2 bg-accent/10 rounded-lg group-hover:bg-accent/20 transition-colors">
+                          <CheckCircle className="h-5 w-5 text-accent" />
                         </div>
                         <div>
-                          <span className=" font-medium text-sm sm:text-base">
+                          <span className="font-medium">
                             Established in 2025
                           </span>
-                          <p className="text-xs sm:text-sm text-muted-foreground">
+                          <p className="text-sm text-muted-foreground">
                             Fresh perspective with modern solutions
                           </p>
                         </div>
@@ -273,7 +273,7 @@ const Home = () => {
                           <CheckCircle className="h-5 w-5 text-accent" />
                         </div>
                         <div>
-                          <span className=" font-medium">
+                          <span className="font-medium">
                             Full-Stack Solutions
                           </span>
                           <p className="text-sm text-muted-foreground">
@@ -387,11 +387,11 @@ const Home = () => {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
             {process.map((step, index) => (
-              <div key={index} className="relative group">
+              <div key={index} className="relative">
                 <div className="text-center space-y-3 sm:space-y-4">
                   <div className="relative mx-auto w-16 h-16 sm:w-20 sm:h-20">
-                    <div className="absolute inset-0 bg-gradient-to-r from-accent to-primary rounded-full blur-xl opacity-20 group-hover:opacity-40 transition-opacity"></div>
-                    <div className="relative w-16 h-16 sm:w-20 sm:h-20 bg-card border-2 border-accent/20 rounded-full flex items-center justify-center group-hover:border-accent/50 transition-colors">
+                    <div className="absolute inset-0 bg-gradient-to-r from-accent to-primary rounded-full blur-xl opacity-20"></div>
+                    <div className="relative w-16 h-16 sm:w-20 sm:h-20 bg-card border-2 border-accent/20 rounded-full flex items-center justify-center">
                       <step.icon className="w-6 h-6 sm:w-8 sm:h-8 text-accent" />
                     </div>
                   </div>

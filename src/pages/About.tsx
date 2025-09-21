@@ -178,7 +178,7 @@ const About = () => {
                 <CardContent className="p-8">
                   <div className="flex items-start space-x-4">
                     <div className="p-3 bg-accent/10 rounded-lg group-hover:bg-accent/20 transition-colors flex-shrink-0">
-                      <value.icon className="h-6 w-6 text-accent" />
+                      <value.icon className="h-5 w-5 text-accent" />
                     </div>
                     <div>
                       <h3 className="text-xl font-semibold text-foreground mb-2">{value.title}</h3>
